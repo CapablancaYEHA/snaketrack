@@ -104,7 +104,7 @@ export function SnakeCollectionList() {
         <Text fw={500} c="var(--mantine-color-error)">
           Произошла ошибка запроса
         </Text>
-      ) : isEmpty(snakes) ? (
+      ) : !isPending && isEmpty(snakes) ? (
         <Text fw={500}>{declWord(5, categToDeclTitle[catVisited.value], true)} у вас нет</Text>
       ) : (
         <>

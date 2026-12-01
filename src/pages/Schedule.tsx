@@ -6,6 +6,7 @@ import { debounce, isEmpty } from "lodash-es";
 import { Reminder } from "@/components/common/Schedule/Reminder";
 import { makeScheduleColumns, remSnakes, remSnakesMini } from "@/components/common/Schedule/const";
 import { sigCurCat, sigCurDate, sigIsModOpen } from "@/components/common/Schedule/signals";
+import { Floater } from "@/components/common/Schedule/subcomponents";
 import { StackTable } from "@/components/common/StackTable/StackTable";
 import { segmentedSnakes } from "@/components/common/const";
 import { FeedSnakeSolo } from "@/components/common/forms/feedSnake/formFeedSolo";
@@ -112,27 +113,29 @@ export const Schedule = () => {
           <Text fw={500}>Нет змей в этой категории, для которых можно составить расписание</Text>
         ) : (
           <>
-            <Calendar
-              opacity={isSmthPending ? 0 : 1}
-              style={{ alignSelf: "center" }}
-              locale="ru"
-              getDayProps={(date) => ({
-                onClick: () => {
-                  sigIsModOpen.value = true;
-                  sigCurDate.value = date;
-                },
-              })}
-              minDate={new Date()}
-              renderDay={(date) => {
-                const day = getDateOfMonth(date);
+            <Floater>
+              <Calendar
+                opacity={isSmthPending ? 0 : 1}
+                style={{ margin: "0 auto" }}
+                locale="ru"
+                getDayProps={(date) => ({
+                  onClick: () => {
+                    sigIsModOpen.value = true;
+                    sigCurDate.value = date;
+                  },
+                })}
+                minDate={new Date()}
+                renderDay={(date) => {
+                  const day = getDateOfMonth(date);
 
-                return hasEvent(date) ? (
-                  <Indicator size={6} color={getIsSame(new Date(), date) ? "orange" : "green"} offset={-2} processing zIndex={3}>
-                    <div>{day}</div>
-                  </Indicator>
-                ) : null;
-              }}
-            />
+                  return hasEvent(date) ? (
+                    <Indicator size={6} color={getIsSame(new Date(), date) ? "orange" : "green"} offset={-2} processing zIndex={3}>
+                      <div>{day}</div>
+                    </Indicator>
+                  ) : null;
+                }}
+              />
+            </Floater>
             <Box style={{ alignSelf: "start" }} maw="100%" w="100%">
               <TextInput
                 size="xs"
@@ -144,24 +147,22 @@ export const Schedule = () => {
                 leftSection={<IconSwitch icon="search" />}
               />
             </Box>
-            {sigCurCat.value ? (
-              <StackTable
-                data={dataToUse}
-                columns={columns}
-                onRowSelect={setRowSelection}
-                rowSelection={rowSelection}
-                estimateSize={140}
-                globalFilter={globalFilter}
-                setGlobalFilter={setGlobalFilter}
-                additionalHeight={228}
-                initSort={[
-                  {
-                    id: "names",
-                    desc: false,
-                  },
-                ]}
-              />
-            ) : null}
+            <StackTable
+              data={dataToUse}
+              columns={columns}
+              onRowSelect={setRowSelection}
+              rowSelection={rowSelection}
+              estimateSize={140}
+              globalFilter={globalFilter}
+              setGlobalFilter={setGlobalFilter}
+              additionalHeight={100}
+              initSort={[
+                {
+                  id: "names",
+                  desc: false,
+                },
+              ]}
+            />
           </>
         )}
       </Stack>

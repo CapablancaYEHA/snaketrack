@@ -18,7 +18,7 @@ import { useSupaDel } from "@/api/hooks";
 import { useCalcMmOdds } from "@/api/misc/hooks";
 import { notif } from "@/utils/notif";
 import { urlProxyReplace } from "@/utils/other";
-import { dateToSupabaseTime, getAge, getDateObj } from "@/utils/time";
+import { dateToSupabaseTime, getAge, getDate, getDateObj } from "@/utils/time";
 import { calcEstimatedDate, calcTimeleft, daysAfterOvul, daysAfterShed, daysCriticalThr, getPercentage } from "./breedUtils";
 import { IBreedScheme, eventsOpts, prepForMm, renderSelectOption, useUtilsBreed } from "./common";
 import css from "./styles.module.scss";
@@ -222,6 +222,7 @@ type IBr = {
 
 export const BriefInfo = ({ snake, category }: IBr) => {
   const lastWeight = snake?.weight?.sort((a, b) => getDateObj(a.date) - getDateObj(b.date))?.[snake?.weight.length - 1];
+  const lastShed = snake?.shed?.sort((a, b) => getDateObj(a) - getDateObj(b))?.[snake?.shed.length - 1];
 
   return (
     <Stack pos="relative">
@@ -235,7 +236,8 @@ export const BriefInfo = ({ snake, category }: IBr) => {
         <Stack gap="xs" flex="0 1 auto">
           <SexName sex={snake?.sex} name={snake?.snake_name} />
           <Text size="xs">⌛ {getAge(snake?.date_hatch)}</Text>
-          {lastWeight ? <Text size="xs">Вес {lastWeight.weight}г</Text> : null}
+          <Text size="xs">Вес - {lastWeight?.weight != null ? `${lastWeight.weight}г` : "Нет данных"}</Text>
+          <Text size="xs">Линька - {lastShed != null ? `${getDate(lastShed)}` : "Нет данных"}</Text>
         </Stack>
       </Flex>
       <Flex gap="sm" style={{ flexFlow: "row wrap" }}>

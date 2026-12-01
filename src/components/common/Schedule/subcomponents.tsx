@@ -1,6 +1,8 @@
-import { FC, useState } from "preact/compat";
+import { FC } from "preact/compat";
+import { useState } from "preact/hooks";
 import { Fragment } from "preact/jsx-runtime";
 import { Box, Button, Divider, Flex, Space, Stack, Text } from "@mantine/core";
+import { clsx } from "clsx";
 import { isEmpty } from "lodash-es";
 import { SexName } from "@/components/common/sexName";
 import { IconSwitch } from "@/components/navs/sidebar/icons/switch";
@@ -8,6 +10,7 @@ import { ECategories, IRemResExt } from "@/api/common";
 import { declWord } from "@/utils/other";
 import { dateAddDays, getDateCustom } from "@/utils/time";
 import { listReminderContents } from "./const";
+import css from "./styles.module.scss";
 
 interface IProp {
   rem?: IRemResExt;
@@ -85,4 +88,17 @@ export const RemContentCateg: FC<IRemContentProp> = ({ remsThisDate, del, isDelP
       </Fragment>
     ) : null;
   });
+};
+
+export const Floater: FC<any> = ({ children }) => {
+  const [hidden, setHid] = useState(true);
+
+  return (
+    <Box className={clsx(css.cont, hidden ? css.still : css.anim)} bg="dark.9">
+      <Box className={css.handler} onClick={() => setHid((s) => !s)} bg="dark.9">
+        <IconSwitch icon="chevron" width="32" height="32" style={!hidden ? { transform: "rotate(180deg)" } : {}} />
+      </Box>
+      {children}
+    </Box>
+  );
 };

@@ -6,6 +6,7 @@ import { BinIcon } from "./Bin";
 import { CalculatorIcon } from "./Calculator";
 import { CalendarIcon } from "./Calendar";
 import { CheckIcon } from "./Check";
+import { ChevronIcon } from "./Chevron";
 import { CleanIcon } from "./Clean";
 import { CopyIcon } from "./Copy";
 import { CrossIcon } from "./Cross";
@@ -54,6 +55,8 @@ export const IconSwitch: FC<IProp> = ({ icon, width = "20", height = "20", style
       return <CleanIcon width={width} height={height} style={style} />;
     case "cross":
       return <CrossIcon width={width} height={height} style={style} />;
+    case "chevron":
+      return <ChevronIcon width={width} height={height} style={style} />;
     case "adjust":
       return <AdjustIcon width={width} height={height} />;
     case "dashboard":

@@ -35,7 +35,7 @@ export const LandContent = () => {
               <Title order={5} ta="center">
                 {f.head}
               </Title>
-              <Text ta="center" size="sm">
+              <Text ta="left" size="sm">
                 {f.body}
               </Text>
             </Stack>

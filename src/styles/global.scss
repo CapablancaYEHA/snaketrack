@@ -93,7 +93,8 @@ a {
   @include cute-scroll(60px);
   overflow: auto !important;
   height: auto;
-  transform: inherit !important;
+  // убрал important 1дек2026
+  transform: inherit;
 }
 
 .mantine-Drawer-header {

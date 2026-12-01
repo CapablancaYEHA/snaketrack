@@ -113,17 +113,7 @@ export const SkelTable = () => (
 
 export const SkelShedule = () => (
   <>
-    <Stack align="center" w="100%" gap="sm">
-      {/* <Skeleton height={16} radius="xl" maw="30%" /> */}
-      <Stack w="100%" maw={260} gap="17px">
-        {Array(7)
-          .fill(" ")
-          .map((a, ind) => (
-            <Skeleton height={20} radius="xl" w="100%" key={ind} />
-          ))}
-      </Stack>
-    </Stack>
-    <Space h={114} />
+    <Skeleton height={30} radius="sm" w="100%" />
     {Array(4)
       .fill(" ")
       .map((b, indx, self) => (
