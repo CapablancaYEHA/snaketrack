@@ -4,9 +4,8 @@ $height: 270px;
   position: fixed;
   display: flex;
   top: 50px;
-  transform: translateY(-100%);
+  transform: translateX(-50%) translateY(-100%);
   left: 50%;
-  translate: -50%;
   display: flex;
   width: 300px;
   min-height: $height;
@@ -19,11 +18,11 @@ $height: 270px;
 }
 
 .anim {
-  transform: translateY(0px);
+  transform: translateX(-50%) translateY(0px);
 }
 
 .still {
-  transform: translateY(-100%);
+  transform: translateX(-50%) translateY(-100%);
 }
 
 .handler {
