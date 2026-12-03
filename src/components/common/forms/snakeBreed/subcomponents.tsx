@@ -364,17 +364,16 @@ export const FormComposedBody: FC<ICltForm> = ({ onSub, btnText = "Сохран�
               return <Select placeholder="Поиск" data={regFems} value={value} onChange={onChange} error={error?.message} searchable required disabled={isClutchMade} />;
             }}
           />
+          {selectedFem && !regFems?.map((a) => a.label).includes(femData?.snake_name) ? (
+            <Box>
+              <Text size="xs" fw={500}>
+                Эта самка больше не у вас
+              </Text>
+            </Box>
+          ) : null}
           <Box w="100%" maw="100%" className={css.info}>
             {selectedFem ? (
               <>
-                {!regFems?.map((a) => a.label).includes(femData?.snake_name) ? (
-                  <>
-                    <Text size="sm" fw={500}>
-                      Эта самка больше не у вас
-                    </Text>
-                    <Space h="sm" />
-                  </>
-                ) : null}
                 <BriefInfo snake={femData} category={category} />
                 <Box className={css.event}>
                   <FormProvider {...innerInstance}>
@@ -414,15 +413,12 @@ export const FormComposedBody: FC<ICltForm> = ({ onSub, btnText = "Сохран�
             />
             {malesData?.map((male, ind) => (
               <Fragment key={male?.id}>
+                {!regMales?.map((a) => a.label).includes(male?.snake_name) ? (
+                  <Text size="xs" fw={500}>
+                    Этот самец больше не у вас
+                  </Text>
+                ) : null}
                 <Box maw="100%" w="100%" className={css.info}>
-                  {!regMales?.map((a) => a.label).includes(male?.snake_name) ? (
-                    <>
-                      <Text size="sm" fw={500}>
-                        Этот самец больше не у вас
-                      </Text>
-                      <Space h="sm" />
-                    </>
-                  ) : null}
                   <BriefInfo snake={male} category={category} />
                   <Box className={css.event}>
                     {isClutchMade ? null : (

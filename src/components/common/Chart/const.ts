@@ -362,8 +362,8 @@ export const bubbleOptions = {
         stepSize: 1,
         source: "data",
         color: "rgba(178,178,178,0.9)",
-        maxRotation: 30,
-        minRotation: 20,
+        maxRotation: 75,
+        minRotation: 30,
       },
       adapters: {
         date: {

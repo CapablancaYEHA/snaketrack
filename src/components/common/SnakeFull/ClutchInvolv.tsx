@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import { Accordion, Anchor, Loader, Text } from "@mantine/core";
 import { createColumnHelper } from "@tanstack/react-table";
 import { IResClutch } from "@/api/breeding/models";
-import { ESupaBreed, categoryToShort } from "@/api/common";
+import { ECategories, ESupaBreed, categoryToShort } from "@/api/common";
 import { useSupaGet } from "@/api/hooks";
 import { getDateObj, getDateShort } from "@/utils/time";
 import { StackSimpleTable } from "../StackTable/StackSimpleTable";
@@ -12,14 +12,14 @@ const forSelect = ["date_laid", "id", "males_names", "female_name"].join(", ");
 export const ClutchInvolv = ({ category, sex, snakeId }) => {
   const [value, setValue] = useState<string | null>(null);
   const filterExp = sex === "male" ? (b) => b.filter("males_ids", "cs", `{${snakeId}}`) : (b) => b.eq("female_id", snakeId);
-  const { data: involvment, isPending, isError } = useSupaGet<any[]>({ t: ESupaBreed[`${categoryToShort[category].toUpperCase()}_CL_V`], s: forSelect, f: filterExp, id: snakeId }, sex != null && value != null);
+  const { data: involvment, isPending, isError } = useSupaGet<IResClutch[]>({ t: ESupaBreed[`${categoryToShort[category].toUpperCase()}_CL_V`], s: forSelect, f: filterExp, id: snakeId }, sex != null && value != null);
 
   return (
     <Accordion variant="separated" radius="md" value={value} onChange={setValue} w="100%" maw="100%">
       <Accordion.Item value="involv_open" bg="transparent" bd={`1px solid var(--mantine-color-dark-5)`}>
-        <Accordion.Control fz="xs">
+        <Accordion.Control fz="xs" disabled={sex == null}>
           <Text fw={500} size="xs">
-            Участие в кладках
+            Участие в {category === ECategories.BC ? "Беременностях" : "Кладках"}
           </Text>
         </Accordion.Control>
         <Accordion.Panel>
@@ -76,7 +76,7 @@ const makeInvColumns = ({ sex, cat }) => [
     header: () => "Партнер(ы)",
     cell: ({ row }) => <Text>{sex === "female" ? row.original.males_names.join(", ") : row.original.female_name}</Text>,
     size: 4,
-    maxSize: 13,
+    maxSize: 9,
     minSize: 180,
     enableSorting: false,
   }),

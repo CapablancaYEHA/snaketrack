@@ -155,7 +155,7 @@ export const Schedule = () => {
               estimateSize={140}
               globalFilter={globalFilter}
               setGlobalFilter={setGlobalFilter}
-              additionalHeight={100}
+              additionalHeight={228}
               initSort={[
                 {
                   id: "names",

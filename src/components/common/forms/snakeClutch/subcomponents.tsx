@@ -174,11 +174,12 @@ export const ClutchProgress = ({ laidDate, hatchDate, curStatus, category }) => 
   const isHatch = curStatus === EClSt.HA;
   const isClosed = curStatus === EClSt.CL;
 
-  const dateLabel = category === ECategories["BC"] ? "Дата" : "Дата кладки";
-  const clutchEnd = category === ECategories["BC"] ? "Роды произошли" : "Кладка инкубирована";
-  const tillEnd = category === ECategories["BC"] ? "До родов" : "До конца инкубации";
-  const isHatchTitle = ECategories["BC"] ? "Помёт родился" : "Инкубация закончена";
-  const isClosedTitle = ECategories["BC"] ? "Помёт закрыт" : "Кладка закрыта";
+  const isBc = category === ECategories["BC"];
+  const dateLabel = isBc ? "Дата" : "Дата кладки";
+  const clutchEnd = isBc ? "Роды произошли" : "Кладка инкубирована";
+  const tillEnd = isBc ? "До родов" : "До конца инкубации";
+  const isHatchTitle = isBc ? "Помёт родился" : "Инкубация закончена";
+  const isClosedTitle = isBc ? "Помёт закрыт" : "Кладка закрыта";
 
   return (
     <>

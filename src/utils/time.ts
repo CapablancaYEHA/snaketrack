@@ -49,18 +49,19 @@ export const dateTimeDiff = (trg: string | Dayjs, unit: UnitType) => {
 export const dateDiffDecl = (trg: string | Dayjs) => {
   const res = dayjs(trg).diff(dayjs(), "days");
   const su = Math.abs(res);
-  if (su) return `${declWord(su, ["день", "дня", "дней"])} назад`;
+  if (su === 1) return "Вчера";
+  if (su > 1) return `${declWord(su, ["день", "дня", "дней"])} назад`;
   return "Сегодня";
 };
 
 export const dateAddDays = (a: string | Dayjs, days: number) => dayjs(a).add(days, "day");
 export const dateAddYears = (a: string | Dayjs, years: number) => dayjs(a).add(years, "year");
 
-export const isOlderThan = (birthDate: string | Dayjs | Date, targetAge: number, unit: UnitType = "month") => {
-  return dayjs().diff(dayjs(birthDate), unit) > targetAge;
+export const isOlderThan = (trgDate: string | Dayjs | Date, trg: number, unit: UnitType = "month") => {
+  return dayjs().diff(dayjs(trgDate), unit) > trg;
 };
-export const isYoungerThan = (birthDate: string | Dayjs, targetAge: number, unit: UnitType = "month") => {
-  return dayjs().diff(dayjs(birthDate), unit) < targetAge;
+export const isYoungerThan = (trgDate: string | Dayjs, trg: number, unit: UnitType = "month") => {
+  return dayjs().diff(dayjs(trgDate), unit) < trg;
 };
 
 export const isInRange = (targDate: string | Dayjs | Date, range: string[]) => dayjs(targDate).isBetween(range[0], range[1]);

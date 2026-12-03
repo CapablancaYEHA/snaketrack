@@ -61,7 +61,7 @@ export const snakeFeedColumns = [
   columnHelper.accessor("feed_comment", {
     header: () => "Коммент",
     size: 9,
-    maxSize: 13,
+    maxSize: 4,
     minSize: 168,
   }),
 ];
